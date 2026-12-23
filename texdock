@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Run a TeX command inside the texlive container against the current directory.
+# Call it from the project root:
+#   latex-docker/texdock latexmk -pdf main.tex
+#   latex-docker/texdock bash
+set -euo pipefail
+
+IMAGE="${TEX_IMAGE:-texlive/texlive:TL2025-historic}"
+
+# Ask for a terminal only when there is one (CI and editor tasks have none).
+TTY=()
+if [ -t 0 ] && [ -t 1 ]; then TTY=(-it); fi
+
+exec docker run --rm "${TTY[@]}" \
+  -u "$(id -u):$(id -g)" \
+  -v "$PWD":/doc \
+  -w /doc \
+  -e HOME=/tmp \
+  "$IMAGE" "$@"

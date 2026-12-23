@@ -1,6 +1,27 @@
 # latex-docker
 
-Build a LaTeX project in a TeX Live container. Needs Docker and `make`.
+Build a LaTeX project in a TeX Live container.
+
+## Install Docker
+
+Ubuntu / Debian / Mint:
+
+```bash
+sudo apt install docker.io make git
+sudo usermod -aG docker "$USER"
+```
+
+Log out and back in, then check it works:
+
+```bash
+docker run --rm hello-world
+```
+
+macOS and Windows: install [Docker Desktop](https://docs.docker.com/get-started/get-docker/).
+On Windows, run the commands inside WSL.
+
+The first build downloads the TeX Live image (about 2.6 GB). `make pull` does
+that ahead of time.
 
 ## Add to a project
 
